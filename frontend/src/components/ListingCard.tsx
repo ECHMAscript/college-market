@@ -1,12 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Listing } from '@/data/types';
+import type { Listing, School } from '@/data/types';
 import { formatAge, formatDistance, photoUrl } from '@/lib/format';
-import { colors, fonts, type PressState } from '@/theme';
+import { colors, fonts, pennantColors, type PressState } from '@/theme';
 
 interface Props {
   listing: Listing;
+  /** Shown as a tag when listings from several colleges are mixed. */
+  school?: School;
   width: number;
   saved: boolean;
   onOpen: () => void;
@@ -14,16 +16,18 @@ interface Props {
   onMessage: () => void;
 }
 
-export function ListingCard({ listing: l, width, saved, onOpen, onSave, onMessage }: Props) {
+export function ListingCard({ listing: l, school, width, saved, onOpen, onSave, onMessage }: Props) {
+  const tag = school && pennantColors[school.pennant % pennantColors.length];
   const compact = width < 220;
   const facts = [l.condition, formatDistance(l.distance), !compact && formatAge(l.hoursAgo)].filter(Boolean).join(' · ');
   return (
     <View style={{ width }}>
-      <Pressable role="button" aria-label={`${l.title}, $${l.price}`} onPress={onOpen}>
+      <Pressable role="button" aria-label={`${l.title}, $${l.price}${school ? `, ${school.name}` : ''}`} onPress={onOpen}>
         {({ hovered }: PressState) => (
           <>
             <View style={[styles.photo, { height: Math.round(width * (compact ? 1 : 0.8)) }]}>
               <Image source={photoUrl(l.photoId, 640)} style={{ width: '100%', height: '100%', opacity: hovered ? 0.92 : 1 }} contentFit="cover" transition={150} alt="" />
+              {school && tag && <Text style={[styles.tag, { backgroundColor: tag.felt, color: tag.text }]}>{school.shortName}</Text>}
             </View>
             <View style={styles.priceRow}>
               <Text style={styles.price}>${l.price.toLocaleString('en-US')}{l.per && <Text style={styles.per}> / month</Text>}</Text>
@@ -44,7 +48,7 @@ export function ListingCard({ listing: l, width, saved, onOpen, onSave, onMessag
         </Text>
         {!compact && (
           <Pressable role="button" aria-label={`Message ${l.seller.name}`} onPress={onMessage}
-            style={({ hovered }: PressState) => [styles.message, hovered && { backgroundColor: '#DCEEFC' }]}>
+            style={({ hovered }: PressState) => [styles.message, hovered && { backgroundColor: colors.tint }]}>
             <Ionicons aria-hidden name="chatbubble-outline" size={19} color={colors.ink} />
           </Pressable>
         )}
@@ -60,6 +64,7 @@ export function ListingCard({ listing: l, width, saved, onOpen, onSave, onMessag
 
 const styles = StyleSheet.create({
   photo: { borderRadius: 14, overflow: 'hidden', backgroundColor: colors.field },
+  tag: { position: 'absolute', left: 10, bottom: 10, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 6, overflow: 'hidden', fontFamily: fonts.varsity, fontSize: 13 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8, marginTop: 10 },
   price: { fontFamily: fonts.bold, fontSize: 20, color: colors.ink },
   per: { fontFamily: fonts.medium, fontSize: 14, color: colors.muted },
@@ -67,7 +72,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 20, color: colors.ink, marginTop: 2 },
   facts: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: colors.muted, marginTop: 2 },
   seller: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 32, marginTop: 4 },
-  avatar: { width: 26, height: 26, borderRadius: 13, marginRight: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: '#DCEEFC' },
+  avatar: { width: 26, height: 26, borderRadius: 13, marginRight: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.tint },
   initial: { fontFamily: fonts.bold, fontSize: 12, color: colors.ink },
   name: { fontFamily: fonts.medium, fontSize: 13, color: colors.body, flexShrink: 1 },
   rating: { fontFamily: fonts.medium, fontSize: 13, color: colors.body },

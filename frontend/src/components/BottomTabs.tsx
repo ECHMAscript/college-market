@@ -18,11 +18,11 @@ export function BottomTabs({ tab, bottomInset, onTab, onSoon }: Props) {
     <View role="navigation" style={[styles.bar, { paddingBottom: bottomInset }]}>
       {items.map((i) => {
         const active = 'active' in i && i.active;
-        const color = active ? colors.ink : colors.muted;
+        const color = active ? colors.brand : colors.muted;
         return (
           <Pressable key={i.label} role="button" aria-label={i.label} aria-pressed={active} onPress={i.press} style={styles.item}>
             {'sell' in i ? (
-              <View style={styles.sell}><Ionicons aria-hidden name="add" size={24} color="#fff" /></View>
+              <View style={styles.sell}><Ionicons aria-hidden name="add" size={24} color={colors.ink} /></View>
             ) : (
               <Ionicons aria-hidden name={active ? i.icon : `${i.icon as 'heart'}-outline`} size={24} color={color} />
             )}
@@ -38,5 +38,5 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.line },
   item: { flex: 1, height: 60, alignItems: 'center', justifyContent: 'center', gap: 3 },
   label: { fontSize: 12 },
-  sell: { width: 40, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.ink },
+  sell: { width: 40, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accent },
 });

@@ -4,6 +4,7 @@ export type Sort = 'newest' | 'priceLow' | 'priceHigh' | 'rating';
 
 export interface Filters {
   query: string;
+  schoolId: string | null;
   category: CategoryId | null;
   minPrice: string;
   maxPrice: string;
@@ -14,7 +15,7 @@ export interface Filters {
 }
 
 export const emptyFilters: Filters = {
-  query: '', category: null, minPrice: '', maxPrice: '',
+  query: '', schoolId: null, category: null, minPrice: '', maxPrice: '',
   conditions: [], maxDistance: null, maxHours: null, sort: 'newest',
 };
 
@@ -34,6 +35,7 @@ export function applyFilters(listings: Listing[], f: Filters): Listing[] {
       const title = l.title.toLowerCase();
       return (
         words.every((w) => title.includes(w)) &&
+        (!f.schoolId || l.schoolId === f.schoolId) &&
         (!f.category || l.category === f.category) &&
         l.price >= min && l.price <= max &&
         (f.conditions.length === 0 || (!!l.condition && f.conditions.includes(l.condition))) &&

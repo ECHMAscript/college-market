@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   heading: { fontFamily: fonts.bold, fontSize: 15, color: colors.ink },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 40, paddingHorizontal: 13, borderRadius: 10, borderWidth: 1, borderColor: colors.line },
-  on: { backgroundColor: '#DCEEFC', borderColor: '#7DBBEE' },
+  on: { backgroundColor: colors.tint, borderColor: colors.brand },
   optionText: { fontFamily: fonts.medium, fontSize: 14, color: colors.body },
   price: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 4, height: 44, paddingLeft: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.line },
   priceInput: { flex: 1, minWidth: 0, height: 42, borderRadius: 8, fontFamily: fonts.medium, fontSize: 16, color: colors.ink },

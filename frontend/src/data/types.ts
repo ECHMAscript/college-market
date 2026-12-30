@@ -8,9 +8,8 @@ export interface School {
   name: string;
   shortName: string;
   emailDomain: string;
-  /** Everything visual on a school page comes from these, so new schools need no design work. */
-  colors: { primary: string; onPrimary: string; dark: string };
-  photoId: string;
+  /** Which pennant color the site gives this college. These are site colors, not official ones. */
+  pennant: number;
 }
 
 export interface Seller {
@@ -22,6 +21,7 @@ export interface Seller {
 
 export interface Listing {
   id: string;
+  /** Set from the seller's verified email, never chosen by hand. */
   schoolId: string;
   title: string;
   price: number;

@@ -1,6 +1,6 @@
 # College Market
 
-A marketplace for verified college students. Each campus gets its own page where students can buy, sell and find roommates.
+A marketplace for verified college students. Any college can join: a post belongs to the college of the seller's verified email, so `johndo@my.ccri.edu` posts to CCRI.
 
 **Live preview:** https://echmascript.github.io/college-market/
 
@@ -17,7 +17,8 @@ Useful starting points in `frontend/src`:
 
 - `app/index.tsx`: the home page
 - `data/types.ts`: the shapes of schools, sellers and listings
-- `data/sample.ts`: sample content, to be replaced by the API
+- `lib/schools.ts`: matches a student email to a college
+- `data/sample.ts` and `data/schools.ts`: sample content, to be replaced by the API
 - `theme.ts`: colors, fonts and breakpoints
 
 ## Run it
